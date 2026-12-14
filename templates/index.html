@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daftar Buku</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1 class="title">Daftar Buku</h1>
+        <div class="actions">
+            <a class="btn primary" href="{{ url_for('add') }}">+ Tambah Buku</a>
+        </div>
+
+        <section class="card-list" aria-label="Daftar buku">
+            {% for book in books %}
+            <article class="card">
+                <h2>{{ book["judul"] }}</h2>
+                <p>{{ book["penulis"] }}</p>
+                <div class="card-actions">
+                    <a class="btn" href="{{ url_for('edit', id=book['id']) }}">Edit</a>
+                    <form method="post" action="{{ url_for('delete', id=book['id']) }}"
+                          onsubmit="return confirm('Yakin ingin menghapus buku ini?');">
+                        <button class="btn danger" type="submit">Hapus</button>
+                    </form>
+                </div>
+            </article>
+            {% else %}
+            <p class="empty">Belum ada buku 📚</p>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>
